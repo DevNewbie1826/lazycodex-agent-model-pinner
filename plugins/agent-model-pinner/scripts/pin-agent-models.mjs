@@ -56,7 +56,11 @@ async function readPins(path) {
           ? value.model_reasoning_effort
           : undefined,
       service_tier:
-        typeof value.service_tier === "string" && value.service_tier.trim() !== "" ? value.service_tier : undefined,
+        value.service_tier === null
+          ? null
+          : typeof value.service_tier === "string" && value.service_tier.trim() !== ""
+            ? value.service_tier
+            : undefined,
     };
   }
   return { agents };
@@ -67,7 +71,9 @@ function applyPin(content, pin) {
   if (pin.model_reasoning_effort !== undefined) {
     next = upsertRootScalar(next, "model_reasoning_effort", pin.model_reasoning_effort);
   }
-  if (pin.service_tier !== undefined) {
+  if (pin.service_tier === null) {
+    next = removeRootScalar(next, "service_tier");
+  } else if (pin.service_tier !== undefined) {
     next = upsertRootScalar(next, "service_tier", pin.service_tier);
   }
   return next;
@@ -95,6 +101,27 @@ function upsertRootScalar(content, key, value) {
   const copy = [...lines];
   copy.splice(insertAt, 0, replacement);
   return copy.join("\n");
+}
+
+function removeRootScalar(content, key) {
+  const lines = content.split("\n");
+  const output = [];
+  let removed = false;
+
+  for (const line of lines) {
+    if (!removed && ROOT_STOP_PATTERN.test(line)) {
+      output.push(line);
+      removed = true;
+      continue;
+    }
+    if (!removed && new RegExp(`^\\s*${escapeRegExp(key)}\\s*=`).test(line)) {
+      removed = true;
+      continue;
+    }
+    output.push(line);
+  }
+
+  return output.join("\n");
 }
 
 async function readText(path) {

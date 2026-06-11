@@ -1,6 +1,6 @@
 {
   "name": "agent-model-pinner",
-  "version": "0.1.6",
+  "version": "0.1.5",
   "description": "Keep local Codex agent model assignments pinned after LazyCodex updates.",
   "author": {
     "name": "DevNewbie1826"

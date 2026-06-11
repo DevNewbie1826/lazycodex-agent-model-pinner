@@ -39,12 +39,12 @@ Example:
     "explorer": {
       "model": "gpt-5.4-mini",
       "model_reasoning_effort": "low",
-      "service_tier": null
+      "service_tier": "fast"
     },
     "librarian": {
       "model": "gpt-5.4-mini",
       "model_reasoning_effort": "low",
-      "service_tier": null
+      "service_tier": "fast"
     },
     "metis": {
       "model": "gpt-5.5",

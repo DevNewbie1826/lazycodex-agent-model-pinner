@@ -33,9 +33,9 @@ Example:
 {
   "agents": {
     "explorer": {
-      "model": "minimax/MiniMax-M3",
-      "model_reasoning_effort": null,
-      "service_tier": null
+      "model": "gpt-5.4-mini",
+      "model_reasoning_effort": "low",
+      "service_tier": "fast"
     },
     "plan": {
       "model": "gpt-5.5",

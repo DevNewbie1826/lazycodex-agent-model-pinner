@@ -50,8 +50,8 @@ const trustedHash = process.env.HOOK_TRUSTED_HASH;
 const defaultPins = {
   agents: {
     "codex-ultrawork-reviewer": { model: "gpt-5.5", model_reasoning_effort: "high" },
-    explorer: { model: "minimax/MiniMax-M3", model_reasoning_effort: null, service_tier: null },
-    librarian: { model: "minimax/MiniMax-M3", model_reasoning_effort: null, service_tier: null },
+    explorer: { model: "gpt-5.4-mini", model_reasoning_effort: "low", service_tier: "fast" },
+    librarian: { model: "gpt-5.4-mini", model_reasoning_effort: "low", service_tier: "fast" },
     metis: { model: "gpt-5.5", model_reasoning_effort: "high" },
     momus: { model: "gpt-5.5", model_reasoning_effort: "xhigh" },
     plan: { model: "gpt-5.5", model_reasoning_effort: "xhigh" },

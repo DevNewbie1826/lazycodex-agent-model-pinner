@@ -1,0 +1,55 @@
+# LazyCodex Agent Model Pinner
+
+Codex plugin that restores pinned `~/.codex/agents/*.toml` model assignments after LazyCodex updates or reinstalls.
+
+LazyCodex currently rewrites bundled agent TOML files during install/update. This plugin runs a `SessionStart` hook and restores the root `model` and `model_reasoning_effort` fields from `~/.codex/agent-model-pins.json`.
+
+## Install
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/DevNewbie1826/lazycodex-agent-model-pinner/main/install.sh | sh
+```
+
+Manual install:
+
+```sh
+codex plugin marketplace add DevNewbie1826/lazycodex-agent-model-pinner --ref main
+codex plugin add agent-model-pinner@lazycodex-agent-model-pinner
+```
+
+The automatic installer also creates `~/.codex/agent-model-pins.json` if it does not already exist and registers the hook trusted hash in `~/.codex/config.toml`.
+
+## Configure
+
+Edit:
+
+```text
+~/.codex/agent-model-pins.json
+```
+
+Example:
+
+```json
+{
+  "agents": {
+    "explorer": {
+      "model": "gpt-5.4-mini",
+      "model_reasoning_effort": "low"
+    },
+    "plan": {
+      "model": "gpt-5.5",
+      "model_reasoning_effort": "xhigh"
+    }
+  }
+}
+```
+
+Only agents listed in the pins file are changed. Missing agent TOML files are reported and skipped.
+
+## Verify
+
+```sh
+node ~/.codex/plugins/cache/lazycodex-agent-model-pinner/agent-model-pinner/0.1.0/scripts/pin-agent-models.mjs --check
+```
+
+No output and exit code `0` means the installed agent TOMLs already match the pins file.

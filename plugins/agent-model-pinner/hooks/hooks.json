@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "^startup$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${PLUGIN_ROOT}/scripts/pin-agent-models.mjs\"",
+            "timeout": 5,
+            "statusMessage": "Agent Model Pinner: Restoring pinned agent models"
+          }
+        ]
+      }
+    ]
+  }
+}

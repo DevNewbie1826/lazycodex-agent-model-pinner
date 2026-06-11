@@ -1,0 +1,20 @@
+{
+  "name": "lazycodex-agent-model-pinner",
+  "interface": {
+    "displayName": "LazyCodex Agent Model Pinner"
+  },
+  "plugins": [
+    {
+      "name": "agent-model-pinner",
+      "source": {
+        "source": "local",
+        "path": "./plugins/agent-model-pinner"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

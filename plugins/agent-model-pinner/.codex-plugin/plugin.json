@@ -1,0 +1,22 @@
+{
+  "name": "agent-model-pinner",
+  "version": "0.1.0",
+  "description": "Keep local Codex agent model assignments pinned after LazyCodex updates.",
+  "author": {
+    "name": "DevNewbie1826"
+  },
+  "hooks": "./hooks/hooks.json",
+  "interface": {
+    "displayName": "Agent Model Pinner",
+    "shortDescription": "Restores pinned Codex agent model assignments.",
+    "longDescription": "Agent Model Pinner runs a local SessionStart hook that restores ~/.codex/agents/*.toml model values from ~/.codex/agent-model-pins.json after LazyCodex updates or reinstalls.",
+    "developerName": "DevNewbie1826",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Hooks"
+    ],
+    "defaultPrompt": [
+      "Show my pinned agent model assignments."
+    ]
+  }
+}

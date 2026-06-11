@@ -1,0 +1,28 @@
+{
+  "agents": {
+    "codex-ultrawork-reviewer": {
+      "model": "gpt-5.5",
+      "model_reasoning_effort": "high"
+    },
+    "explorer": {
+      "model": "gpt-5.4-mini",
+      "model_reasoning_effort": "low"
+    },
+    "librarian": {
+      "model": "gpt-5.4-mini",
+      "model_reasoning_effort": "low"
+    },
+    "metis": {
+      "model": "gpt-5.5",
+      "model_reasoning_effort": "high"
+    },
+    "momus": {
+      "model": "gpt-5.5",
+      "model_reasoning_effort": "xhigh"
+    },
+    "plan": {
+      "model": "gpt-5.5",
+      "model_reasoning_effort": "xhigh"
+    }
+  }
+}

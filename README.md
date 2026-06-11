@@ -2,7 +2,7 @@
 
 Codex plugin that restores pinned `~/.codex/agents/*.toml` model assignments after LazyCodex updates or reinstalls.
 
-LazyCodex currently rewrites bundled agent TOML files during install/update. This plugin runs a `SessionStart` hook and restores the root `model`, `model_reasoning_effort`, and `service_tier` fields from `~/.codex/agent-model-pins.json`. Set `service_tier` to `null` to remove the root `service_tier` line.
+LazyCodex currently rewrites bundled agent TOML files during install/update. This plugin runs a `SessionStart` hook and restores the root `model`, `model_reasoning_effort`, and `service_tier` fields from `~/.codex/agent-model-pins.json`. Set `model_reasoning_effort` or `service_tier` to `null` to remove the matching root line.
 
 ## Install
 
@@ -34,7 +34,7 @@ Example:
   "agents": {
     "explorer": {
       "model": "minimax/MiniMax-M3",
-      "model_reasoning_effort": "xhigh",
+      "model_reasoning_effort": null,
       "service_tier": null
     },
     "plan": {

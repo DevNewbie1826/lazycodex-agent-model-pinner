@@ -52,9 +52,11 @@ async function readPins(path) {
     agents[agentName] = {
       model: value.model,
       model_reasoning_effort:
-        typeof value.model_reasoning_effort === "string" && value.model_reasoning_effort.trim() !== ""
-          ? value.model_reasoning_effort
-          : undefined,
+        value.model_reasoning_effort === null
+          ? null
+          : typeof value.model_reasoning_effort === "string" && value.model_reasoning_effort.trim() !== ""
+            ? value.model_reasoning_effort
+            : undefined,
       service_tier:
         value.service_tier === null
           ? null
@@ -68,7 +70,9 @@ async function readPins(path) {
 
 function applyPin(content, pin) {
   let next = upsertRootScalar(content, "model", pin.model);
-  if (pin.model_reasoning_effort !== undefined) {
+  if (pin.model_reasoning_effort === null) {
+    next = removeRootScalar(next, "model_reasoning_effort");
+  } else if (pin.model_reasoning_effort !== undefined) {
     next = upsertRootScalar(next, "model_reasoning_effort", pin.model_reasoning_effort);
   }
   if (pin.service_tier === null) {

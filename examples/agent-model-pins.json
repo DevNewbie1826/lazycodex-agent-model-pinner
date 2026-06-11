@@ -6,12 +6,12 @@
     },
     "explorer": {
       "model": "minimax/MiniMax-M3",
-      "model_reasoning_effort": "xhigh",
+      "model_reasoning_effort": null,
       "service_tier": null
     },
     "librarian": {
       "model": "minimax/MiniMax-M3",
-      "model_reasoning_effort": "xhigh",
+      "model_reasoning_effort": null,
       "service_tier": null
     },
     "metis": {

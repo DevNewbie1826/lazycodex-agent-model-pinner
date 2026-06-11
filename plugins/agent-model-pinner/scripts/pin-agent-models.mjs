@@ -55,6 +55,8 @@ async function readPins(path) {
         typeof value.model_reasoning_effort === "string" && value.model_reasoning_effort.trim() !== ""
           ? value.model_reasoning_effort
           : undefined,
+      service_tier:
+        typeof value.service_tier === "string" && value.service_tier.trim() !== "" ? value.service_tier : undefined,
     };
   }
   return { agents };
@@ -64,6 +66,9 @@ function applyPin(content, pin) {
   let next = upsertRootScalar(content, "model", pin.model);
   if (pin.model_reasoning_effort !== undefined) {
     next = upsertRootScalar(next, "model_reasoning_effort", pin.model_reasoning_effort);
+  }
+  if (pin.service_tier !== undefined) {
+    next = upsertRootScalar(next, "service_tier", pin.service_tier);
   }
   return next;
 }
